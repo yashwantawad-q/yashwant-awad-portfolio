@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yashwant Awad | Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Jersey+15&family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 90px
+        }
+
+        body {
+            background: #101033;
+            color: white;
+            font-family: Poppins, sans-serif;
+            overflow-x: hidden
+        }
+
+        :root {
+            --purple: #c369c3;
+            --navy: #1c1c46;
+            --light: #aaa9ff
+        }
+
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            height: 75px;
+            background: rgba(28, 28, 70, .96);
+            display: flex;
+            align-items: center;
+            justify-content: space-around;
+            z-index: 1000;
+            padding: 0 5%;
+            backdrop-filter: blur(12px)
+        }
+
+        .logo {
+            font-family: "Jersey 15";
+            font-size: 38px;
+            color: white
+        }
+
+        .logo span {
+            color: var(--purple)
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 28px
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+            transition: .3s
+        }
+
+        .nav-links a:hover {
+            color: var(--purple)
+        }
+
+        .menu-btn {
+            display: none;
+            background: none;
+            border: 0;
+            color: white;
+            font-size: 28px;
+            cursor: pointer
+        }
+
+        section {
+            padding: 100px 10%;
+            min-height: 60vh
+        }
+
+        .home {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+            padding-top: 120px
+        }
+
+        .home-content {
+            max-width: 650px
+        }
+
+        .small-title {
+            color: var(--purple);
+            letter-spacing: 3px;
+            font-size: 14px
+        }
+
+        .home h1 {
+            font-size: clamp(35px, 5vw, 65px);
+            line-height: 1.2;
+            margin: 15px 0
+        }
+
+        .purple {
+            color: var(--purple)
+        }
+
+        .home h2 {
+            font-size: clamp(22px, 3vw, 32px);
+            margin-bottom: 20px
+        }
+
+        .home p,
+        .about p {
+            color: #c4c4d8;
+            line-height: 1.9;
+            font-size: 15px
+        }
+
+        .buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-top: 30px
+        }
+
+        .btn {
+            padding: 13px 23px;
+            background: var(--purple);
+            border: 2px solid var(--purple);
+            color: white;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 14px;
+            transition: .3s;
+            display: inline-block
+        }
+
+        .btn:hover {
+            background: transparent;
+            transform: translateY(-4px)
+        }
+
+        .btn.outline {
+            background: transparent
+        }
+
+        .profile-box {
+            width: 330px;
+            height: 330px;
+            border: 3px solid var(--purple);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 40px #c369c344;
+            overflow: hidden;
+            flex-shrink: 0
+        }
+
+        .profile-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover
+        }
+
+        .placeholder {
+            font-size: 100px;
+            color: var(--purple)
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 38px;
+            margin-bottom: 45px
+        }
+
+        .section-title span {
+            color: var(--purple)
+        }
+
+        .about {
+            background: #15153b
+        }
+
+        .about-content {
+            max-width: 850px;
+            margin: auto;
+            text-align: center
+        }
+
+        .about p {
+            margin-bottom: 15px
+        }
+
+        .skills-grid,
+        .project-grid,
+        .education-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px
+        }
+
+        .skill,
+        .project,
+        .education {
+            background: #1c1c46;
+            padding: 25px;
+            border: 1px solid #34346b;
+            border-radius: 12px;
+            transition: .3s
+        }
+
+        .skill:hover,
+        .project:hover,
+        .education:hover {
+            transform: translateY(-7px);
+            border-color: var(--purple)
+        }
+
+        .skill h3,
+        .project h3,
+        .education h3 {
+            color: var(--purple);
+            margin-bottom: 12px
+        }
+
+        .skill p,
+        .project p,
+        .education p {
+            font-size: 14px;
+            color: #c4c4d8;
+            line-height: 1.7
+        }
+
+        .skill-icon {
+            font-size: 32px;
+            margin-bottom: 12px
+        }
+
+        .projects {
+            background: #15153b
+        }
+
+        .project a {
+            display: inline-block;
+            color: var(--light);
+            margin-top: 15px;
+            text-decoration: none
+        }
+
+        .contact-content {
+            max-width: 650px;
+            margin: auto;
+            text-align: center
+        }
+
+        .contact-content p {
+            color: #c4c4d8;
+            line-height: 1.8
+        }
+
+        .contact-links {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-top: 25px
+        }
+
+        footer {
+            text-align: center;
+            background: #1c1c46;
+            padding: 25px;
+            color: #aaa;
+            font-size: 13px
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(25px);
+            transition: opacity .7s, transform .7s
+        }
+
+        .reveal.show {
+            opacity: 1;
+            transform: translateY(0)
+        }
+
+        @media(max-width:850px) {
+            .menu-btn {
+                display: block
+            }
+
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 75px;
+                left: 0;
+                width: 100%;
+                background: #1c1c46;
+                flex-direction: column;
+                align-items: center;
+                padding: 20px;
+                gap: 20px
+            }
+
+            .nav-links.active {
+                display: flex
+            }
+
+            .home {
+                flex-direction: column-reverse;
+                text-align: center;
+                justify-content: center
+            }
+
+            .buttons {
+                justify-content: center
+            }
+
+            .profile-box {
+                width: 250px;
+                height: 250px
+            }
+
+            .skills-grid,
+            .project-grid,
+            .education-grid {
+                grid-template-columns: repeat(2, 1fr)
+            }
+        }
+
+        @media(max-width:550px) {
+            section {
+                padding: 85px 7%
+            }
+
+            .logo {
+                font-size: 30px
+            }
+
+            .profile-box {
+                width: 200px;
+                height: 200px
+            }
+
+            .skills-grid,
+            .project-grid,
+            .education-grid {
+                grid-template-columns: 1fr
+            }
+
+            .section-title {
+                font-size: 32px
+            }
+
+            .home {
+                padding-top: 130px
+            }
+        }
+
+        /* Social Media Icons */
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 22px;
+            margin-top: 30px;
+        }
+
+        .social-icons a {
+            width: 48px;
+            height: 48px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border: 1px solid var(--purple);
+            border-radius: 50%;
+            color: white;
+            font-size: 23px;
+            text-decoration: none;
+            transition: 0.3s ease;
+        }
+
+        .social-icons a:hover {
+            background: var(--purple);
+            transform: translateY(-6px);
+            box-shadow: 0 0 20px #c369c3;
+        }
+
+        /* Brand Icon Colors */
+        .social-icons .instagram:hover {
+            background: #E1306C;
+            border-color: #E1306C;
+        }
+
+        .social-icons .youtube:hover {
+            background: #FF0000;
+            border-color: #FF0000;
+        }
+
+        .social-icons .github:hover {
+            background: #333;
+            border-color: #777;
+        }
+
+        .social-icons .email:hover {
+            background: #4285F4;
+            border-color: #4285F4;
+        }
+
+        .profile-img {
+            width: 280px;
+            height: 350px;
+            object-fit: cover;
+            object-position: center 25%;
+            border-radius: 25px;
+            border: 3px solid #c369c3;
+            box-shadow: 0 0 25px #c369c3;
+            transition: 0.4s ease;
+        }
+
+        .profile-img:hover {
+            transform: scale(1.04);
+            box-shadow: 0 0 40px #c369c3;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <nav>
+            <div class="logo">YASHWANT'S <span>PORTFOLIO</span></div>
+            <button class="menu-btn" id="menuBtn" aria-label="Toggle menu">☰</button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home">HOME</a></li>
+                <li><a href="#about">ABOUT</a></li>
+                <li><a href="#skills">SKILLS</a></li>
+                <li><a href="#education">EDUCATION</a></li>
+                <li><a href="#projects">PROJECTS</a></li>
+                <li><a href="#contact">CONTACT</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="home" id="home">
+            <div class="home-content reveal">
+                <div class="small-title">WELCOME TO MY PORTFOLIO</div>
+                <h1>Hi, I'm <span class="purple">Yashwant Awad</span></h1>
+                <h2>I'm a <span class="purple" id="element"></span></h2>
+                <p>Computer Science Student | Aspiring Web Developer | Programmer</p>
+                <p>I love creating modern websites and exploring new technologies through coding.</p>
+                <div class="buttons">
+                    <a href="resume.pdf" download class="btn">Download Resume</a>
+                    <a href="https://github.com/" target="_blank" class="btn outline">Visit GitHub</a>
+                </div>
+            </div>
+            <div class="profile-box reveal">
+                <img src="profile.jpeg" alt="Yashwant profile photo"
+                    onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+                <span class="placeholder" style="display:none">YA</span>
+            </div>
+        </section>
+
+        <section class="about" id="about">
+            <h2 class="section-title reveal">About <span>Me</span></h2>
+            <div class="about-content reveal">
+                <p>Hi, I'm Yashwant Awad, a passionate and enthusiastic Computer Science student and aspiring Web
+                    Developer.</p>
+                <p>I enjoy creating modern, responsive, and user-friendly websites. I have a strong interest in
+                    programming, web technologies, and exploring new ideas through coding.</p>
+                <p>I'm continuously learning and improving my skills in HTML, CSS, JavaScript, C, C++, PHP, and MySQL.
+                </p>
+                <p>My goal is to become a skilled Full Stack Developer, build innovative projects, and make a positive
+                    impact through technology.</p>
+                <p><span class="purple">"Turning Ideas into Reality Through Code."</span></p>
+            </div>
+        </section>
+
+        <section id="skills">
+            <h2 class="section-title reveal">My <span>Skills</span></h2>
+            <div class="skills-grid">
+                <div class="skill reveal">
+                    <div class="skill-icon">🌐</div>
+                    <h3>HTML & CSS</h3>
+                    <p>Creating structured and responsive web pages.</p>
+                </div>
+                <div class="skill reveal">
+                    <div class="skill-icon">⚡</div>
+                    <h3>JavaScript</h3>
+                    <p>Learning interactive website development.</p>
+                </div>
+                <div class="skill reveal">
+                    <div class="skill-icon">💻</div>
+                    <h3>C / C++</h3>
+                    <p>Programming fundamentals and problem solving.</p>
+                </div>
+                <div class="skill reveal">
+                    <div class="skill-icon">🐘</div>
+                    <h3>PHP</h3>
+                    <p>Learning backend web development.</p>
+                </div>
+                <div class="skill reveal">
+                    <div class="skill-icon">🗄️</div>
+                    <h3>MySQL</h3>
+                    <p>Database concepts and data management.</p>
+                </div>
+                <div class="skill reveal">
+                    <div class="skill-icon">🎨</div>
+                    <h3>Web Design</h3>
+                    <p>Building clean and user-friendly interfaces.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="about" id="education">
+            <h2 class="section-title reveal">My <span>Education</span></h2>
+            <div class="education-grid">
+                <div class="education reveal">
+                    <h3>College</h3>
+                    <p>Bachelor of Computer Science (BCS)</p>
+                    <p>Deogiri College, Chhatrapati Sambhajinagar</p>
+                    <p>Currently Pursuing</p>
+                </div>
+                <div class="education reveal">
+                    <h3>Higher Secondary</h3>
+                    <p>12th Standard</p>
+                    <p>Details can be added here.</p>
+                </div>
+                <div class="education reveal">
+                    <h3>Secondary</h3>
+                    <p>10th Standard</p>
+                    <p>Details can be added here.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="projects" id="projects">
+            <h2 class="section-title reveal">My <span>Projects</span></h2>
+            <div class="project-grid">
+                <div class="project reveal">
+                    <h3>SACHIN MOBILE</h3>
+                    <p>A web development project showcasing website design and development.</p><a
+                        href="https://jazzy-cat-c80377.netlify.app/" target="_blank">View Project ↗</a>
+                </div>
+
+                <div class="project reveal">
+                    <h3>Portfolio Website</h3>
+                    <p>My personal portfolio website built with HTML, CSS and JavaScript.</p><a href="#home">View
+                        Portfolio ↗</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact">
+            <h2 class="section-title reveal">Contact <span>Me</span></h2>
+            <div class="contact-content reveal">
+                <p>Have a project idea or want to connect? Feel free to reach out!</p>
+                <div class="social-icons">
+
+                    <!-- Instagram -->
+                    <a href="https://www.instagram.com/yashweb_studio/" target="_blank" class="instagram"
+                        aria-label="Instagram">
+                        <i class="fa-brands fa-instagram"></i>
+                    </a>
+
+                    <!-- YouTube -->
+                    <a href="https://www.youtube.com/@Yashwantawad" target="_blank" class="youtube"
+                        aria-label="YouTube">
+                        <i class="fa-brands fa-youtube"></i>
+                    </a>
+
+                    <!-- GitHub -->
+                    <a href="https://github.com/yashwantawad-q" target="_blank" class="github" aria-label="GitHub">
+                        <i class="fa-brands fa-github"></i>
+                    </a>
+
+                    <!-- Email -->
+                    <a href="mailto:yashwantawad@gmail.com" class="email" aria-label="Email">
+                        <i class="fa-solid fa-envelope"></i>
+                    </a>
+
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>© 2027 Yashwant Awad | Designed & Developed with ❤️</footer>
+
+    <script src="https://unpkg.com/typed.js@2.1.0/dist/typed.umd.js"></script>
+    <script>
+        new Typed('#element', {
+            strings: ['Web Developer', 'Computer Science Student', 'Programmer', 'Creative Learner'],
+            typeSpeed: 60,
+            backSpeed: 35,
+            loop: true
+        });
+
+        const menuBtn = document.getElementById('menuBtn');
+        const navLinks = document.getElementById('navLinks');
+
+        menuBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            menuBtn.textContent = navLinks.classList.contains('active') ? '✕' : '☰';
+        });
+
+        navLinks.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                menuBtn.textContent = '☰';
+            });
+        });
+
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('show');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.12 });
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    </script>
+
+</body>
+
+</html>
